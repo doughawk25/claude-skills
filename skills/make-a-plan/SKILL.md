@@ -11,9 +11,11 @@ Why this exists: it controls prompt quality at the source. A two-minute intervie
 
 ## Phase 1 — Brief
 
-Interview the user before writing anything. Calibrate depth to the task: **2–3 questions for small tasks, deeper intake for larger work.** Use AskUserQuestion where available (batch questions in one call); otherwise ask in plain text. Don't interrogate — ask only what actually changes what you'd build, and propose defaults for the rest.
+Interview the user before writing anything — but **every question must earn its place**. A question is worth asking only if the answer changes what you'd build; before asking, be able to name the decision it unblocks. Filler questions are worse than no questions: they train the user to ignore the interview. **Zero questions is a legitimate interview** — when the request plus available context (the repo, the conversation, project docs) already answer everything, skip straight to the brief and let the user correct it there.
 
-Adapt questions to the domain:
+Depth is a ceiling, not a target: at most 2–3 questions for small tasks, deeper intake only when the work is genuinely large or ambiguous. Use AskUserQuestion where available (batch in one call); propose defaults for everything you don't ask about — the brief confirmation is the user's chance to override them.
+
+Prompts for what *might* be missing — not checklists to run through:
 
 - **UI / front end:** states (empty, loading, error, success), breakpoints, which existing components/design system to use, audience, light/dark
 - **Scripts / CLI / automation:** inputs and their formats, outputs and where they land, edge cases and failure behavior, run environment
