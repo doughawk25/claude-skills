@@ -1,11 +1,11 @@
 ---
 name: make-a-plan
-description: The front door for any coding task, on any tool. Interview the user first, confirm a short brief BEFORE any code exists, then plan, break into workstreams, and delegate execution to smaller-model subagents. Use this for ANY request to build, create, fix, scaffold, redesign, or change software — UI work, scripts, components, pages, integrations — even when the user doesn't say "plan" or "agents". "Build X", "make me a Y", "fix these", "clean this up" all qualify. Skip only for trivial one-line edits.
+description: The front door for any coding task, on any tool. Interview the user first, confirm a short brief BEFORE any code exists, then draft a plan, get it approved, and delegate execution across workstreams to smaller-model subagents. Use this for ANY request to build, create, fix, scaffold, redesign, or change software — UI work, scripts, components, pages, integrations — even when the user doesn't say "plan" or "agents". "Build X", "make me a Y", "fix these", "clean this up" all qualify. Skip only for trivial one-line edits.
 ---
 
 # Make a plan
 
-The front door for any coding task. Two phases: **Brief** (interview → confirmed brief, before any code exists), then **Plan & execute** (decompose → delegate to subagents → verify).
+The front door for any coding task. Two phases: **Brief** (interview → confirmed brief, before any code exists), then **Plan & execute** (decompose → approved plan → delegate to subagents → verify).
 
 Why this exists: it controls prompt quality at the source. A two-minute interview surfaces the states, edge cases, and audience the request left implicit — and over time it teaches the requester to write better prompts. And the top-level session (the most capable model) is worth more as planner and reviewer than as the hands; execution goes to smaller, parallel subagents.
 
@@ -36,13 +36,16 @@ Then write a **short brief** — a few lines, not a spec:
 
 For non-trivial work, draft a plan from the brief, break it into workstreams, and delegate.
 
+**Get the plan approved before execution starts.** The brief said *what* we're building; the plan says *how* — show the user the workstreams, which agent and model each one goes to, the order, and how the result will be verified, then wait for sign-off before spawning any agents. Use the harness's plan mode where it exists (EnterPlanMode/ExitPlanMode in Claude Code) so approval is a real gate, not a courtesy heads-up. For small tasks, fold this into the brief confirmation — one approval covering both; don't make the user click through two gates for a one-agent job.
+
 **The split:** the top-level session does architecture, decomposition, writing subagent prompts, resolving conflicts, reviewing results, and talking to the user. Subagents do everything mechanical or self-contained — file edits, component builds, scaffolding from a reference, test runs, QA sweeps, Figma pushes, browser verification, migrations.
 
 Pick the model per task (Agent tool `model` parameter):
 
 - `haiku` — repetitive, well-specified work: scaffolding from an approved reference, mechanical refactors, running tests and reporting output
 - `sonnet` — standard implementation and QA: building a component to spec, fixing a described bug, verification passes
-- Omit (inherit top model) — only when the subtask itself needs hard judgment
+- `opus` — hard subtasks that deserve deep reasoning but not the orchestrator's seat: cross-system refactors, ambiguous debugging, gnarly performance work
+- Omit (inherit the top model — Fable/whatever runs the session) — rare; only when a subtask genuinely needs the orchestrator's own judgment tier
 
 Also match the *agent type* to the job, not just the model: use specialized agents where they exist (e.g. Explore for codebase search, a code-review agent for review passes) instead of general-purpose for everything — a tuned agent with the right toolset beats a generic one at the same model size.
 
