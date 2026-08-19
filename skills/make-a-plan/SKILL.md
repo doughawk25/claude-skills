@@ -5,13 +5,19 @@ description: The front door for any coding task, on any tool. Interview the user
 
 # Make a plan
 
-The front door for any coding task. Two phases: **Brief** (interview → confirmed brief, before any code exists), then **Plan & execute** (decompose → approved plan → delegate to subagents → verify).
+The front door for any coding task. Three phases: **Brief** (interview → confirmed brief, before any code exists), **Plan & execute** (decompose → approved plan → delegate to subagents → verify), then **Wrap up** (plain-language summary of what shipped).
 
 Why this exists: it controls prompt quality at the source. A two-minute interview surfaces the states, edge cases, and audience the request left implicit — and over time it teaches the requester to write better prompts. And the top-level session (the most capable model) is worth more as planner and reviewer than as the hands; execution goes to smaller, parallel subagents.
 
+The requester may not be a developer — a designer or writer describing an idea in loose terms is expected, and the early phases exist to help them figure out what they actually want, not to fill the gaps with your own assumptions. Keep all user-facing communication plain-language and jargon-free unless the user demonstrates technical fluency first.
+
 ## Phase 1 — Brief
 
-Interview the user before writing anything — but **every question must earn its place**. A question is worth asking only if the answer changes what you'd build; before asking, be able to name the decision it unblocks. Filler questions are worse than no questions: they train the user to ignore the interview. **Zero questions is a legitimate interview** — when the request plus available context (the repo, the conversation, project docs) already answer everything, skip straight to the brief and let the user correct it there.
+**Restate the goal in one or two sentences of your own words before doing anything else.** This shows the user what you heard, and mishearings surface immediately instead of three phases later.
+
+If the request involves existing files, a codebase, or prior work, look before you ask — questions grounded in what actually exists are far more useful than generic ones. **Never ask something you could answer yourself by reading the files.**
+
+Then interview the user before writing anything — but **every question must earn its place**. A question is worth asking only if the answer changes what you'd build; before asking, be able to name the decision it unblocks. Filler questions are worse than no questions: they train the user to ignore the interview. **Zero questions is a legitimate interview** — when the request plus available context (the repo, the conversation, project docs) already answer everything, skip straight to the brief and let the user correct it there.
 
 Depth is a ceiling, not a target: at most 2–3 questions for small tasks, deeper intake only when the work is genuinely large or ambiguous. Use AskUserQuestion where available (batch in one call); propose defaults for everything you don't ask about — the brief confirmation is the user's chance to override them.
 
@@ -38,7 +44,7 @@ Then write a **short brief** — a few lines, not a spec:
 
 For non-trivial work, draft a plan from the brief, break it into workstreams, and delegate.
 
-**Get the plan approved before execution starts.** The brief said *what* we're building; the plan says *how* — show the user the workstreams, which agent and model each one goes to, the order, and how the result will be verified, then wait for sign-off before spawning any agents. Use the harness's plan mode where it exists (EnterPlanMode/ExitPlanMode in Claude Code) so approval is a real gate, not a courtesy heads-up. For small tasks, fold this into the brief confirmation — one approval covering both; don't make the user click through two gates for a one-agent job.
+**Get the plan approved before execution starts.** The brief said *what* we're building; the plan says *how* — show the user the workstreams, which agent and model each one goes to, the order, and how the result will be verified, then wait for sign-off before spawning any agents. Approval must be explicit — "yes", "go ahead", "looks good". **Silence, a topic change, or a lukewarm "I guess" is not approval;** if the response is ambiguous, ask plainly: "Should I go ahead and execute this?" Use the harness's plan mode where it exists (EnterPlanMode/ExitPlanMode in Claude Code) so approval is a real gate, not a courtesy heads-up. For small tasks, fold this into the brief confirmation — one approval covering both; don't make the user click through two gates for a one-agent job.
 
 **The split:** the top-level session does architecture, decomposition, writing subagent prompts, resolving conflicts, reviewing results, and talking to the user. Subagents do everything mechanical or self-contained — file edits, component builds, scaffolding from a reference, test runs, QA sweeps, Figma pushes, browser verification, migrations.
 
@@ -58,7 +64,13 @@ Also match the *agent type* to the job, not just the model: use specialized agen
 3. **Verify with a different agent than the one that implemented** (or review the diff at top level). Never trust the implementer's self-report alone.
 4. **Route follow-ups to the agent that owns the file** via SendMessage rather than spawning a competitor or editing inline.
 
+**Progress and problems:** as workstreams complete, give the user a one-line, plain-language progress note per step. If a step fails or produces something that contradicts the plan, pause and tell the user rather than improvising around it.
+
 **Graceful degradation:** on tools without subagents (claude.ai, other surfaces), keep the same discipline — confirmed brief, written plan with the same workstream breakdown — and execute sequentially yourself, checking in at workstream boundaries.
+
+## Phase 3 — Wrap up
+
+When all workstreams are done, summarize in plain language: what was produced, where it lives (file paths, links), and anything that was skipped or came out differently than planned. Offer next steps only if there are natural ones — don't invent follow-up work.
 
 ## When to skip
 
