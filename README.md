@@ -8,19 +8,31 @@ A small library of [Agent Skills](https://docs.claude.com/en/docs/agents-and-too
 
 The front door for any coding task. Before any code exists, it interviews you and confirms a short brief, then turns that brief into a plan you approve, and delegates the actual work to smaller-model subagents so the most capable model stays focused on planning and review. It wraps up in plain language, so it works as well for a non-developer describing an idea as it does for an engineer.
 
-Download: [get the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/make-a-plan.skill) or [grab the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/make-a-plan/SKILL.md).
+Install with one command:
+
+```bash
+npx skills@latest add doughawk25/claude-skills --skill=make-a-plan
+```
+
+Or download: [the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/make-a-plan.skill) · [the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/make-a-plan/SKILL.md).
 Folder: [`skills/make-a-plan`](skills/make-a-plan)
 
 ### design-system-guardrails
 
 Keeps every UI change composed from your team's actual design system instead of one-off styles. It reads your project's existing components and tokens, builds only from what already exists, and flags anything missing — filing a component request instead of inventing a new button or color on the spot. System-agnostic: each project points it at its own design system through a `design-system.md` config file.
 
-Download: [get the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/design-system-guardrails.skill) or [grab the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/design-system-guardrails/SKILL.md).
+Install with one command:
+
+```bash
+npx skills@latest add doughawk25/claude-skills --skill=design-system-guardrails
+```
+
+Or download: [the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/design-system-guardrails.skill) · [the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/design-system-guardrails/SKILL.md).
 Folder: [`skills/design-system-guardrails`](skills/design-system-guardrails)
 
 ## Installing
 
-There are three ways to get a skill into Claude, depending on who should have access.
+The `npx skills` one-liners above are the fastest path — the [skills CLI](https://skills.sh) clones this repo and copies the chosen skill into your agent's skills directory (project-level by default, `-g` for user-level), and works for Claude Code and most other coding agents. Beyond that, there are three manual ways, depending on who should have access.
 
 **Project install** — commit the skill folder at `.claude/skills/<name>/` in a shared repo, and everyone who clones that repo gets the skill automatically.
 
