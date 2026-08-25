@@ -1,33 +1,33 @@
 # claude-skills
 
-Reusable [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) for Claude Code and other Claude surfaces, maintained by [doughawk.design](https://doughawk.design).
-
-Each skill is a folder containing a `SKILL.md` — portable markdown with YAML frontmatter, no build step.
+A small library of [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) for Claude Code and other Claude surfaces, maintained by [doughawk.design](https://doughawk.design). Each skill is a single `SKILL.md` file — portable markdown with a YAML frontmatter header, no build step, no dependencies. Useful whether you write code every day or you're describing what you want in plain English and letting Claude handle the rest.
 
 ## Skills
 
-| Skill | What it does |
-| --- | --- |
-| [`make-a-plan`](skills/make-a-plan/SKILL.md) | The front door for any coding task. Interviews you first, confirms a short brief **before any code exists**, then plans, splits into workstreams, and delegates execution to smaller-model subagents (most capable model orchestrates). Degrades gracefully to plan + sequential execution on tools without subagents. |
+### make-a-plan
 
-## Install
+The front door for any coding task. Before any code exists, it interviews you and confirms a short brief, then turns that brief into a plan you approve, and delegates the actual work to smaller-model subagents so the most capable model stays focused on planning and review. It wraps up in plain language, so it works as well for a non-developer describing an idea as it does for an engineer.
 
-**Per project (recommended for teams)** — commit the skill into your repo so everyone who clones it gets it:
+Download: [get the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/make-a-plan.skill) or [grab the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/make-a-plan/SKILL.md).
+Folder: [`skills/make-a-plan`](skills/make-a-plan)
 
-```bash
-mkdir -p .claude/skills
-cp -r skills/make-a-plan .claude/skills/
-```
+### design-system-guardrails
 
-**Personal (all projects on your machine):**
+Keeps every UI change composed from your team's actual design system instead of one-off styles. It reads your project's existing components and tokens, builds only from what already exists, and flags anything missing — filing a component request instead of inventing a new button or color on the spot. System-agnostic: each project points it at its own design system through a `design-system.md` config file.
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/make-a-plan ~/.claude/skills/
-```
+Download: [get the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/design-system-guardrails.skill) or [grab the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/design-system-guardrails/SKILL.md).
+Folder: [`skills/design-system-guardrails`](skills/design-system-guardrails)
 
-**Packaged `.skill` file** — grab it from [Releases](../../releases); it can be saved directly into a Claude profile.
+## Installing
 
-## Usage
+There are three ways to get a skill into Claude, depending on who should have access.
 
-Type `/make-a-plan` at the front of any coding request, or just ask for non-trivial build/fix/scaffold work — the skill triggers on its own. Say "just go" to skip the interview; trivial one-liners never trigger it.
+**Project install** — commit the skill folder at `.claude/skills/<name>/` in a shared repo, and everyone who clones that repo gets the skill automatically.
+
+**Personal install** — copy the folder to `~/.claude/skills/<name>/` on your own machine, and it's available across every project you work on there.
+
+**Packaged `.skill` file** — download the `.skill` file from a release and save it into a Claude profile in one click; good for sharing a skill with someone outside a repo. Unzip it if you need the plain folder back.
+
+## Releases
+
+Every release attaches each skill's packaged `.skill` file as an individual download. Use the `/releases/latest/download/<skill-name>.skill` links above if you always want the current version — they redirect to whatever the latest release published.
