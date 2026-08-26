@@ -11,7 +11,7 @@ The front door for any coding task. Before any code exists, it interviews you an
 Install with one command:
 
 ```bash
-npx skills@latest add doughawk25/claude-skills --skill=make-a-plan
+npx skills@latest add doughawk25/claude-skills --skill make-a-plan
 ```
 
 Or download: [the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/make-a-plan.skill) · [the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/make-a-plan/SKILL.md).
@@ -24,7 +24,7 @@ Keeps every UI change composed from your team's actual design system instead of 
 Install with one command:
 
 ```bash
-npx skills@latest add doughawk25/claude-skills --skill=design-system-guardrails
+npx skills@latest add doughawk25/claude-skills --skill design-system-guardrails
 ```
 
 Or download: [the packaged skill](https://github.com/doughawk25/claude-skills/releases/latest/download/design-system-guardrails.skill) · [the raw SKILL.md](https://raw.githubusercontent.com/doughawk25/claude-skills/main/skills/design-system-guardrails/SKILL.md).
@@ -39,12 +39,12 @@ A complete design workflow: 31 skills that run one main flow — fragment → br
 Install `ask-doug` first — it's the router that tells you which skill fits your situation:
 
 ```bash
-npx skills@latest add doughawk25/claude-skills --skill=ask-doug
+npx skills@latest add doughawk25/claude-skills --skill ask-doug
 ```
 
 Run `/setup-design-skills` before your first real flow — it configures where briefs, specs, and tickets live.
 
-Grab the whole set at once with `--skill '*'` (note: that installs everything in this repo, including `make-a-plan` and `design-system-guardrails` above). Every skill also installs individually with `--skill=<name>`, and each has a packaged `.skill` file on the [releases page](https://github.com/doughawk25/claude-skills/releases/latest).
+Grab the whole set at once with `--skill '*'` (note: that installs everything in this repo, including `make-a-plan` and `design-system-guardrails` above). Every skill also installs individually with `--skill <name>`, and each has a packaged `.skill` file on the [releases page](https://github.com/doughawk25/claude-skills/releases/latest).
 
 **The skills**
 
